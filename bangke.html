@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f4ee">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Admin MEDICARE — Publikasi konten</title>
+    <link rel="icon" href="./medicare-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./app.css">
+    <script src="./supabase-config.js" defer></script>
+    <script src="./admin.js" defer></script>
+</head>
+<body class="admin-page">
+    <a class="skip-link" href="#admin-main">Lewati ke konten utama</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./index.html" aria-label="Kembali ke MEDICARE">
+                <img src="./medicare-mark.svg" width="38" height="38" alt="">
+                <span>MEDICARE<span class="brand-period">.</span></span>
+            </a>
+            <span class="admin-header-label">RUANG ADMINISTRATOR</span>
+        </div>
+    </header>
+    <main class="admin-main content-width" id="admin-main">
+        <section class="admin-login" data-login-panel aria-labelledby="admin-login-title">
+            <p class="eyebrow">AKSES TERPISAH</p>
+            <h1 id="admin-login-title">Masuk sebagai admin.</h1>
+            <p class="admin-lead">Gunakan akun administrator Supabase yang sudah diaktifkan. Akun pengunjung tidak dapat menerbitkan atau mengubah materi.</p>
+            <form class="admin-editor" data-login-form>
+                <label for="login-email">Email admin</label>
+                <input id="login-email" name="email" type="email" autocomplete="username" required>
+                <label for="login-password">Kata sandi</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                <button class="button button-primary" type="submit">Masuk ke panel</button>
+            </form>
+            <p class="admin-status" data-admin-status role="status" aria-live="polite">Akses admin memerlukan akun Supabase yang sudah didaftarkan.</p>
+        </section>
+
+        <section class="admin-dashboard" data-dashboard hidden aria-labelledby="dashboard-title">
+            <div class="admin-dashboard-heading">
+                <div>
+                    <p class="eyebrow">PENGELOLAAN PUBLIK</p>
+                    <h1 id="dashboard-title">Materi dan tautan.</h1>
+                    <p class="admin-lead">Publikasi langsung oleh admin. Setiap materi kesehatan tetap harus memiliki sumber HTTPS yang dapat diperiksa.</p>
+                </div>
+                <button class="button button-secondary" type="button" data-sign-out>Keluar</button>
+            </div>
+
+            <div class="admin-workspace">
+                <section class="admin-compose" aria-labelledby="compose-title">
+                    <div class="admin-section-heading">
+                        <div>
+                            <p class="eyebrow">EDITOR</p>
+                            <h2 id="compose-title">Terbitkan materi.</h2>
+                        </div>
+                        <button class="text-button" type="button" data-new-entry>Materi baru</button>
+                    </div>
+                    <form class="admin-editor" data-content-form>
+                        <input type="hidden" name="item_id">
+                        <label for="content-type">Jenis materi</label>
+                        <select id="content-type" name="content_type" required>
+                            <option value="disease">Penyakit</option>
+                            <option value="symptom">Gejala</option>
+                            <option value="medication">Obat</option>
+                            <option value="article">Artikel / informasi teks</option>
+                            <option value="educational_video">Video atau tautan</option>
+                        </select>
+
+                        <label for="content-title">Judul atau nama</label>
+                        <input id="content-title" name="title" maxlength="300" required>
+
+                        <label for="content-slug">Nama tautan (slug)</label>
+                        <input id="content-slug" name="slug" maxlength="180" pattern="[a-z0-9]+(-[a-z0-9]+)*" autocomplete="off" required>
+                        <span class="field-help">Huruf kecil, angka, dan tanda hubung saja.</span>
+
+                        <label for="content-summary">Ringkasan</label>
+                        <textarea id="content-summary" name="summary" rows="3" maxlength="10000"></textarea>
+
+                        <label for="content-body">Isi materi</label>
+                        <textarea id="content-body" name="body" rows="8" maxlength="50000" required></textarea>
+
+                        <label for="external-url">Tautan materi / video (HTTPS)</label>
+                        <input id="external-url" name="external_url" type="url" maxlength="2048" placeholder="https://">
+
+                        <fieldset class="source-fields">
+                            <legend>Sumber yang akan ditampilkan kepada publik</legend>
+                            <label for="source-url">Tautan sumber (HTTPS)</label>
+                            <input id="source-url" name="source_url" type="url" maxlength="2048" placeholder="https://" required>
+                            <label for="source-title">Judul sumber</label>
+                            <input id="source-title" name="source_title" maxlength="500" required>
+                            <label for="source-organization">Organisasi penerbit</label>
+                            <input id="source-organization" name="source_organization" maxlength="255" required>
+                        </fieldset>
+
+                        <p class="publish-warning">Menekan Terbitkan akan langsung menampilkan versi ini kepada publik. Tidak ada tahap reviewer terpisah.</p>
+                        <button class="button button-primary" type="submit" data-publish-button>Terbitkan sekarang</button>
+                    </form>
+                    <p class="admin-status" data-editor-status role="status" aria-live="polite"></p>
+                </section>
+
+                <section class="admin-list-section" aria-labelledby="content-list-title">
+                    <div class="admin-section-heading">
+                        <div>
+                            <p class="eyebrow">KATALOG</p>
+                            <h2 id="content-list-title">Konten yang dikelola.</h2>
+                        </div>
+                        <button class="text-button" type="button" data-refresh>Perbarui daftar</button>
+                    </div>
+                    <p class="admin-status" data-list-status role="status" aria-live="polite">Memuat daftar konten…</p>
+                    <ul class="admin-content-list" data-content-list></ul>
+                </section>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
